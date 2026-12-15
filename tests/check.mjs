@@ -82,6 +82,33 @@ check('four links to the companion page', out.size === 4 && [...out].every(h => 
 check('nothing saved in the browser', (await p.evaluate(() => localStorage.length)) === 0);
 await p.close();
 
+/* --- the tool drawer --- */
+{
+  const d = await open({ hash: '#core' }), is = q => d.$eval('.drawer', (e, q) => e.matches(q), q), title = () => d.$eval('#drawer-title', e => e.textContent);
+  const box = await (await d.$('.card[data-tool="rlt"] .card-why')).boundingBox(); await d.mouse.click(box.x + 40, box.y + 20); await d.waitForTimeout(600);
+  check('clicking anywhere on a tile opens its drawer', (await is('.open')) && (await title()) === 'Revocable living trust');
+  await d.keyboard.press('PageDown'); await d.waitForTimeout(350); const a = await title();
+  await d.keyboard.press('ArrowLeft'); await d.waitForTimeout(350);
+  check('drawer keys step to the next tool and back', a === 'Pour-over will' && (await title()) === 'Revocable living trust');
+  await d.keyboard.press('PageUp'); await d.waitForTimeout(200);
+  check('the first tool has nothing before it', (await title()) === 'Revocable living trust');
+  await d.keyboard.press('Escape'); await d.waitForTimeout(600);
+  check('Escape closes it and leaves the tab', !(await is('.open')) && d.url().endsWith('#core') && (await d.$eval('.drawer', e => getComputedStyle(e).visibility)) === 'hidden');
+  await d.click('.card[data-tool="ilit"] .textlink'); await d.waitForTimeout(300);
+  check('the walk-through link on a tile still works', d.url().endsWith('#how-it-works/ilit') && !(await is('.open')));
+  await d.goBack(); await d.waitForTimeout(200); await d.click('.card[data-tool="snt"]'); await d.waitForTimeout(500);
+  await d.mouse.click(20, 700); await d.waitForTimeout(500); check('clicking beside the drawer closes it', !(await is('.open')));
+  const bad = await d.evaluate(() => { const D = makeDetails(), T = makeTools(), ids = T.map(t => t.id);
+    return T.filter(t => { const x = D[t.id]; return !x || x.stages.length !== 3 || x.steps.length !== 3 || x.ask.length !== 3 || !x.example || !x.pairs.every(i => ids.includes(i) && i !== t.id) || [x.change, x.probate, x.tax].some(f => f.length !== 2); }).map(t => t.id).concat(Object.keys(D).filter(k => !ids.includes(k))); });
+  check('all 24 tools have complete details', !bad.length, bad.join(', '));
+  const all = await d.evaluate(() => JSON.stringify(makeDetails())), hit = words.filter(w => new RegExp(`\\b${w}\\b`, 'i').test(all)).concat(/\b(needs?|undefined|NaN)\b/.exec(all) || []);
+  check('drawer wording is clean', !hit.length, hit.join(', '));
+  for (const [w, h] of [[1720, 1440], [1920, 1080]]) { await d.setViewportSize({ width: w, height: h }); const tall = [];
+    for (const t of await d.evaluate(() => makeTools().map(t => [t.id, toolHash(t)]))) { await d.evaluate(h => go(h), t[1]); if (await d.$eval('.dr-body', e => e.scrollHeight - e.clientHeight > 1 || e.scrollWidth > e.clientWidth)) tall.push(t[0]); }
+    check(`every drawer fits without scrolling at ${w}x${h}`, !tall.length, tall.join(', ')); }
+  check('no errors in the drawer', !d.errors.length, d.errors.join(' | ')); await d.close();
+}
+
 /* --- figures: built-in copy when blocked, newer copy when offered, bad data ignored --- */
 const year = (o = {}) => ({ fedExemption: 15000000, gstExemption: 15000000, annualExclusion: 19000, ilExemption: 4000000, source: 'Test source', lastVerified: '2099-01-01', ...o });
 const IN2026 = '2026-12-20T12:00:00', fig = q => p.$eval(`[data-fig="${q}"]`, e => e.textContent);

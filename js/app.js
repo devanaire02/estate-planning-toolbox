@@ -16,8 +16,8 @@ function drawPage() {
     const set = tools.filter(t => t.level === n);
     document.querySelector(`[data-tools="${n}"]`).textContent = set.map(t => shortName(t).replace(/ /g, '\u00a0')).join(', ');
     document.querySelector(`[data-cards="${n}"]`).innerHTML = set.map(t => `
-      <article class="card">
-        <div class="card-top"><h3>${t.name}</h3><p>${t.line}</p></div>
+      <article class="card" data-tool="${t.id}">
+        <div class="card-top"><h3><a href="${toolHash(t)}">${t.name}</a></h3><p>${t.line}</p></div>
         <div class="card-uses"><span class="label">Use it for</span><ul>${t.uses.map(u => `<li>${u}</li>`).join('')}</ul>${t.story ? `<a class="textlink" href="#how-it-works/${t.story}">See how it works</a>` : ''}</div>
         <div class="card-why"><span class="label">Why it matters</span>${t.why}</div>
         <div class="card-trade"><span class="label">Trade-off</span>${t.trade}</div>
@@ -37,11 +37,13 @@ const topBar = document.getElementById('top');
 const measure = () => document.documentElement.style.setProperty('--top', topBar.offsetHeight + 'px');
 new ResizeObserver(measure).observe(topBar); measure();
 
-let tab = '', story = 'probate';
+let tab = '', story = 'probate', tool = null;
 function go(hash) {
   const [t, sub] = (hash || '').replace('#', '').split('/');
   const next = document.getElementById('panel-' + t) ? t : 'overview';
-  if (stories[sub]) story = sub;
+  if (next === 'how-it-works' && stories[sub]) story = sub;
+  const pick = makeTools().find(x => x.id === sub && LEVEL_TAB[x.level] === next);
+  tool = pick ? pick.id : null;
   const changed = next !== tab;
   tab = next;
   show();
@@ -52,13 +54,17 @@ function show() {
   document.querySelectorAll('.tabs a').forEach(a => a.getAttribute('href') === '#' + tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.querySelectorAll('#picker a').forEach(a => a.dataset.story === story ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   for (const k in stories) stories[k].root.classList.toggle('active', k === story);
+  syncDrawer(tool);
+}
+function visit(hash) {
+  go(hash);
+  try { history.pushState(null, '', hash); } catch (err) { /* some previews block history */ }
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
   if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
     e.preventDefault();
-    go(a.getAttribute('href'));
-    try { history.pushState(null, '', a.getAttribute('href')); } catch (err) { /* some previews block history */ }
+    visit(a.getAttribute('href'));
   }
   const hit = e.target.closest('a,button');
   if (hit && e.detail > 0) hit.blur();      // after a mouse click, leave the keys free for stepping
@@ -66,8 +72,15 @@ document.addEventListener('click', e => {
 addEventListener('popstate', () => go(location.hash));
 addEventListener('hashchange', () => go(location.hash));
 
-/* Presenter keys, only while a walk-through is open: → Space PageDown / ← PageUp / F for the full picture */
+/* Presenter keys. In the drawer: → next tool, ← previous, Esc closes. In a walk-through: → Space PageDown / ← PageUp / F for the full picture */
+veil.addEventListener('click', () => visit('#' + tab));
 addEventListener('keydown', e => {
+  if (shown && !e.metaKey && !e.ctrlKey && !e.altKey) {       // the drawer is open: step through the level's tools, or close
+    const by = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+    if (e.key === 'Escape') visit('#' + tab);
+    else if (by) { e.preventDefault(); if (!e.repeat) stepTool(by); }
+    return;
+  }
   if (tab !== 'how-it-works' || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === ' ' && document.activeElement.closest('button')) return;
   const act = { ArrowRight: 'next', PageDown: 'next', ' ': 'next', ArrowLeft: 'back', PageUp: 'back', f: 'full', F: 'full' }[e.key];

@@ -13,9 +13,11 @@ Six tabs:
 
 ## Presenting
 
+On the three level tabs, click a tile to open its drawer: when the tool works, how it works, an example, and questions for the attorney. → / Page Down goes to the next tool, ← / Page Up to the one before, and Esc closes it.
+
 In a walk-through, → / Space / Page Down goes forward and ← / Page Up goes back. F, or "Full picture," jumps to the last step. Each step finishes moving before the next can start.
 
-Links go straight to a section: `#core`, `#side-by-side`, `#how-it-works/ilit`.
+Links go straight to a section: `#core`, `#core/ilit`, `#side-by-side`, `#how-it-works/ilit`.
 
 Printing gives the whole guide as a handout, with every walk-through fully drawn.
 
@@ -29,6 +31,8 @@ Plain HTML, CSS and JavaScript. There is no build step: edit a file and push.
 | `css/toolbox.css` | All styling. Every color comes from the `:root` block at the top |
 | `js/figures.js` | Yearly figures, and the check for newer ones |
 | `js/tools.js` | The 24 tools. The cards, the pyramid lists and the table all read from here |
+| `js/details.js` | What each tool's drawer adds |
+| `js/drawer.js` | How the drawer opens, steps and closes |
 | `js/storybook.js` | The walk-through engine: `makeStory(key, steps, renderSVG)` |
 | `js/stories.js` | The four walk-throughs |
 | `js/app.js` | Draws the page; tabs, links and keys |
