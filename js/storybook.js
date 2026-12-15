@@ -1,7 +1,7 @@
 /* =====================================================================
    STORYBOOK ENGINE
    makeStory(key, steps, renderSVG)
-     steps      five of { rail, h, p, note, kind }
+     steps      five of { rail, h, p, note, kind, more }; more is an optional closing line
      renderSVG  draws the scene once; each part says when it shows (.on),
                 where it sits (.at) and how it's colored (.tone), step by step
    ===================================================================== */
@@ -75,7 +75,7 @@ function makeStory(key, steps, renderSVG) {
       <div class="rail">${steps.map((s, i) => `<button type="button" aria-label="Step ${i + 1}: ${s.rail}"><b>${i + 1}</b><span>${s.rail}</span></button>`).join('')}</div>
       <div class="stage">
         <div class="say">
-          <div class="words" aria-live="polite"><div class="eyebrow"></div><h3></h3><p class="body"></p><p class="note"></p></div>
+          <div class="words" aria-live="polite"><div class="eyebrow"></div><h3></h3><p class="body"></p><p class="note"></p><p class="more"></p></div>
           <ol class="print-steps">${steps.map((s, i) => `<li><h3>${i + 1}. ${s.h}</h3><p>${s.p}</p></li>`).join('')}</ol>
           <div class="nav"><button type="button" class="btn back">Back</button><button type="button" class="btn go">Next</button><button type="button" class="btn plain full">Full picture</button></div>
         </div>
@@ -96,6 +96,7 @@ function makeStory(key, steps, renderSVG) {
     $('.words .body').innerHTML = s.p;
     $('.note').innerHTML = s.note;
     $('.note').className = 'note ' + (s.kind || '');
+    $('.more').innerHTML = s.more || '';
   }
   function paint() {
     scene.set(at);

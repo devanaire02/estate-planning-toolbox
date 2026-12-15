@@ -76,6 +76,9 @@ const list = path.join(root, 'tests', 'words.local.txt');
 const words = ['localStorage', 'this browser', ...(existsSync(list) ? readFileSync(list, 'utf8').split('\n').map(w => w.trim()).filter(Boolean) : [])];
 const found = words.filter(w => new RegExp(`\\b${w}\\b`, 'i').test(text));
 check(`none of ${words.length} unwanted words on the page`, !found.length, found.join(', '));
+const out = new Set(await p.evaluate(() => [...document.querySelectorAll('a.out')].map(a => a.href)));
+for (const k of ['ilit', 'dynasty']) { await p.goto(url + '#how-it-works/' + k); await p.waitForTimeout(300); if ((await step()) !== 5) { await p.keyboard.press('f'); await p.waitForTimeout(1500); } for (const h of await p.evaluate(() => [...document.querySelectorAll('.story.active a.out')].map(a => a.href))) out.add(h); }
+check('four links to the companion page', out.size === 4 && [...out].every(h => h.startsWith('https://devanaire02.github.io/estate-tax-strategies/')), [...out].join(' '));
 check('nothing saved in the browser', (await p.evaluate(() => localStorage.length)) === 0);
 await p.close();
 

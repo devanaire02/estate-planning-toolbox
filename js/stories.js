@@ -1,4 +1,5 @@
 /* The four walk-throughs. drawStories() runs again if newer yearly figures arrive. */
+const STRATEGIES = 'https://devanaire02.github.io/estate-tax-strategies/#walk-throughs/';   // companion page with the tax side in more detail
 function drawStories() {
 
 /* ===== 1. Will and probate ===== */
@@ -121,7 +122,8 @@ makeStory('ilit', [
     note: 'Federal estate tax is generally due nine months after death. A business or a building can take longer than that to sell well.' },
   { rail: 'Pays the bill', h: 'The cash <em>pays the estate’s bill.</em>',
     p: `In this example, a ${M(ESTATE)} estate owes about ${M(BILL, 1)}. The trust can lend the estate cash or buy assets from it, so the family isn’t forced into a quick sale.`,
-    note: 'The trade-off: the trust can’t be undone, and if you move in a policy you already own, you have to live three more years for it to stay out of your estate.', kind: 'keep' }
+    note: 'The trade-off: the trust can’t be undone, and if you move in a policy you already own, you have to live three more years for it to stay out of your estate.', kind: 'keep',
+    more: `This example counts federal tax only. <a class="out" href="${STRATEGIES}ilit" target="_blank" rel="noopener">See the same ${M(POLICY)} policy with Illinois tax added</a>` }
 ], s => {
   s.box(16, 34, 320, 372, 'Inside your taxable estate', '', { ty: 30, dash: true, cls: 'title' }).tone('region');
   s.box(46, 84, 260, 70, 'You').tone('idle', 'green', 'green', 'slate').el.querySelector('text').setAttribute('y', 30);
@@ -177,7 +179,8 @@ makeStory('dynasty', [
     note: `After three taxes, the outright path holds ${M(LEFT[3], 1)}.` },
   { rail: 'The trade-off', h: 'What it keeps, <em>and what it costs.</em>',
     p: `${M(GIFT, 1)} stays in trust, against ${M(LEFT[3], 1)} outright. That gap assumes each heir’s own exemption is already used up. An heir with exemption to spare would lose less, or nothing.`,
-    note: 'The trade-off: it’s irrevocable, heirs go through a trustee, and the assets get no step-up in basis at each death. State law decides how long it can last.', kind: 'keep' }
+    note: 'The trade-off: it’s irrevocable, heirs go through a trustee, and the assets get no step-up in basis at each death. State law decides how long it can last.', kind: 'keep',
+    more: `<a class="out" href="${STRATEGIES}dynasty" target="_blank" rel="noopener">See the dynasty trust in Estate Tax Strategies</a>` }
 ], s => {
   const gate = [110, 300, 490, 680], end = 742, unit = 130 / GIFT, A = 92, B = 318, stub = 30, full = GIFT * unit;
   s.text(65, 22, 'You', 'strong', 'middle');

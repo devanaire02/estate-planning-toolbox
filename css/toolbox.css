@@ -88,6 +88,8 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:400;color:var(--blue)}
 .rungs .court .n{color:var(--gray-600)}
 .rungs .court i{background:#fff;color:var(--gray-700);border:1px solid var(--line-strong)}
 .textlink{display:inline-block;margin-top:.9rem;font-weight:600;color:var(--blue)}
+.out{color:var(--blue);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.out:hover{color:var(--navy-2)}
 .chapters{margin-top:1.1rem}
 .chapters li{display:flex;align-items:baseline;gap:.6rem;padding:.48rem 0;font-family:var(--serif);font-size:1.17rem}
 .chapters li::before{content:"";order:1;flex:1;border-bottom:2px dotted var(--line-strong);transform:translateY(-.25em)}
@@ -142,6 +144,8 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:400;color:var(--blue)}
 .say .note{margin-top:1.1rem;padding:.8rem 1rem;background:var(--blue-50);border-left:4px solid var(--blue);font-size:1rem;color:var(--gray-900)}
 .say .note.watch{background:var(--tax-50);border-color:var(--tax)}
 .say .note.keep{background:var(--gold-100);border-color:var(--gold-500)}
+.say .more{margin-top:.9rem;font-size:1rem}
+.say .more:empty{display:none}
 .words{transition:opacity .3s}
 .words.swap{opacity:0}
 .nav{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto;padding-top:1.3rem}
@@ -263,7 +267,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem
   .wrap{width:100%}
   .bar .wrap,footer .wrap{padding-inline:1.2rem}
   .top{position:static}
-  .tabs,.picker,.rail,.nav,.textlink,.say .words{display:none!important}
+  .tabs,.picker,.rail,.nav,.textlink,.lead .out,.say .words{display:none!important}
   .panel{display:block;break-before:page;padding-block:1rem 0}
   .panel:first-child{break-before:auto}
   .card,.tier,.rungs li,tr,.book{break-inside:avoid}
