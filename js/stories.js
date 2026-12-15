@@ -25,14 +25,14 @@ makeStory('probate', [
   s.arrow('M20,282 H640', 0, 0, null, { dash: true }).on(1);
   const tile = (name, sub, k, y, tone) => s.box(0, 0, 200, 62, name, sub).at([[20, mixed(k)], [20, y]]).tone('idle', tone);
   tile('Home', 'your name alone', 0, up[0], 'slate');
-  const plan = s.box(0, 0, 200, 62, '401(k)').at([[20, mixed(1)], [20, down[0]]]).tone('idle', 'green', 'green', 'green', 'red');
+  const plan = s.box(0, 0, 200, 62, '401(k)').at([[20, mixed(1)], [20, down[0]]]).tone('idle', 'green', 'green', 'green', 'tax');
   tile('Brokerage account', 'your name alone', 2, up[1], 'slate');
   tile('Life insurance', 'names a beneficiary', 3, down[1], 'green');
   tile('Car and belongings', 'your name alone', 4, up[2], 'slate');
   tile('Savings account', 'payable on death', 5, down[2], 'green');
   plan.el.querySelector('text').setAttribute('y', 26);
   s.text(0, 48, 'names a beneficiary').at([[35, mixed(1)], [35, down[0]]]).on(0, 3);
-  s.text(0, 48, 'names a former spouse', 'c-red').at([[35, mixed(1)], [35, down[0]]]).on(4);
+  s.text(0, 48, 'names a former spouse', 'c-tax').at([[35, mixed(1)], [35, down[0]]]).on(4);
 
   up.forEach((y, k) => s.arrow(`M220,${y + 31} C285,${y + 31} 275,149 ${k === 1 ? 328 : 318},149`, 340, 149, k === 1 ? 'r' : null).on(1).tone('slate'));
   down.forEach((y, k) => s.arrow(`M220,${y + 31} C285,${y + 31} 275,441 ${k === 1 ? 328 : 318},441`, 340, 441, k === 1 ? 'r' : null).on(1).tone('green'));
@@ -52,8 +52,8 @@ makeStory('probate', [
   s.box(728, 218, 154, 100, 'Your children', 'named in the will', { center: true }).tone('idle', 'idle', 'gold');
   s.arrow('M640,149 C700,149 660,246 716,246', 728, 246, 'r').on(2).late();
   s.arrow('M640,420 C700,420 660,290 716,290', 728, 290, 'r').on(3).tone('green').late();
-  s.arrow('M640,484 H716', 728, 484, 'r', { label: '401(k)', lx: 681, ly: 472, cls: 'c-red' }).on(4).tone('red').late();
-  s.box(728, 438, 154, 92, 'Former spouse', 'still on the form', { center: true }).on(4).tone('red').late();
+  s.arrow('M640,484 H716', 728, 484, 'r', { label: '401(k)', lx: 681, ly: 472, cls: 'c-tax' }).on(4).tone('tax').late();
+  s.box(728, 438, 154, 92, 'Former spouse', 'still on the form', { center: true }).on(4).tone('tax').late();
 });
 
 /* ===== 2. Revocable living trust ===== */
@@ -86,9 +86,9 @@ makeStory('rlt', [
   s.text(465, 396, 'Titled in the trust’s name', 'c-green', 'middle').on(1).late();
   [['Home', 'the deed'], ['Brokerage account', 'the account title'], ['Business interest', 'the LLC units']].forEach(([n, t], k) =>
     s.box(0, 0, 200, 62, n, t).at([[20, slot[k]], [365, inside[k]]]));
-  s.box(20, slot[3], 200, 62, 'Old bank account').tone('idle', 'red').el.querySelector('text').setAttribute('y', 26);
+  s.box(20, slot[3], 200, 62, 'Old bank account').tone('idle', 'tax').el.querySelector('text').setAttribute('y', 26);
   s.text(35, slot[3] + 48, 'the account title').on(0, 0);
-  s.text(35, slot[3] + 48, 'still in your name', 'c-red').on(1);
+  s.text(35, slot[3] + 48, 'still in your name', 'c-tax').on(1);
 
   s.box(365, 492, 200, 70, 'You', 'in charge of the trust', { center: true }).on(0, 2);
   s.box(365, 492, 200, 70, 'You', 'looked after', { center: true }).on(3, 3).tone('gold');
@@ -99,7 +99,7 @@ makeStory('rlt', [
 
   s.box(728, 204, 154, 104, 'Your heirs', 'on your terms', { center: true }).tone('idle', 'idle', 'idle', 'idle', 'gold');
   s.arrow('M630,256 H714', 728, 256, 'r', { label: 'private', lx: 677, ly: 240 }).on(4).tone('gold');
-  s.arrow('M120,386 V527 H353', 365, 527, 'r').on(4).tone('red');
+  s.arrow('M120,386 V527 H353', 365, 527, 'r').on(4).tone('tax');
   s.box(365, 492, 200, 70, 'Probate', 'court, time and cost', { center: true }).on(4).tone('slate').late();
   s.arrow('M465,492 V428', 465, 416, 'u', { label: 'pour-over will', lx: 481, ly: 460, anchor: 'start' }).on(4).late();
 });
@@ -129,7 +129,7 @@ makeStory('ilit', [
   s.text(61, 136, 'give cash to the trust').on(1, 2);
   s.text(61, 136, 'at your death').on(3);
   s.box(46, 186, 260, 70, 'Business and real estate', `${M(ESTATE)}, slow to sell`);
-  s.box(46, 314, 260, 70, `Federal estate tax: ${M(BILL, 1)}`, 'due in nine months').on(3).tone('red').late();
+  s.box(46, 314, 260, 70, `Federal estate tax: ${M(BILL, 1)}`, 'due in nine months').on(3).tone('tax').late();
 
   s.box(430, 60, 210, 196, 'The trust (ILIT)', 'outside your estate', { ty: 34, cls: 'title' }).tone('green');
   s.box(450, 148, 170, 78, `${M(POLICY)} policy`, 'owned by the trust').on(0, 2);
@@ -150,7 +150,7 @@ makeStory('ilit', [
   s.text(16, 446, `What heirs keep of a ${M(POLICY)} policy`, 'title');
   s.text(16, 489, 'You own it', 'name');
   s.rect(x0, 462, keep, 42, 'fill-gold').on(0);
-  s.rect(x0 + keep, 462, tax, 42, 'fill-red').on(0);
+  s.rect(x0 + keep, 462, tax, 42, 'fill-tax').on(0);
   s.text(x0 + 16, 489, `${M(POLICY - POLICY_TAX, 1)} kept`, 'num');
   s.text(x0 + keep + 16, 489, `${M(POLICY_TAX, 1)} tax`, 'num on-dark');
   s.text(16, 543, 'The trust owns it', 'name');
@@ -197,17 +197,17 @@ makeStory('dynasty', [
     s.text((x + g) / 2, A + 72, M(GIFT, 1), 'num on-dark', 'middle').on(step).late();
     s.text((x + g) / 2, B + before / 2 + 6, M(LEFT[n], 1), 'num', 'middle').on(step).late();
     s.rect(g - 1, B, stop - g + 1, after, 'fill-gold').on(step).late();
-    s.path(`M${g},${B + after} C${g + 14 + cut * .7},${B + after} ${g + 18 + cut},${B + after + 14 + cut * .4} ${g + 18 + cut},${low + 40} V${low + 62} H${g + 18} V${low + 40} C${g + 18},${low + 14} ${g + 12},${low} ${g},${low} Z`, 'fill-red').on(step).late();
-    s.text(g + 18 + cut / 2, low + 84, '–' + M(LEFT[n] - LEFT[n + 1], 1), 'num c-red', 'middle').on(step).late();
+    s.path(`M${g},${B + after} C${g + 14 + cut * .7},${B + after} ${g + 18 + cut},${B + after + 14 + cut * .4} ${g + 18 + cut},${low + 40} V${low + 62} H${g + 18} V${low + 40} C${g + 18},${low + 14} ${g + 12},${low} ${g},${low} Z`, 'fill-tax').on(step).late();
+    s.text(g + 18 + cut / 2, low + 84, '–' + M(LEFT[n] - LEFT[n + 1], 1), 'num c-tax', 'middle').on(step).late();
     s.arrow(`M${g},58 V${B}`, 0, 0, null, { dash: true }).on(step).late();
     s.text(g, 50, ['1st', '2nd', '3rd'][n] + ' death', '', 'middle').on(step).late();
     s.box(g - 31, 230, 62, 30, '0%', '', { center: true, ty: 21 }).on(step).tone('green').late();
-    s.box(g - 31, 280, 62, 30, PCT, '', { center: true, ty: 21 }).on(step).tone('red').late();
+    s.box(g - 31, 280, 62, 30, PCT, '', { center: true, ty: 21 }).on(step).tone('tax').late();
   });
   s.text(gate[1] - 42, 250, 'estate tax', '', 'end').on(1).late();
   s.text(gate[1] - 42, 300, 'estate tax', '', 'end').on(1).late();
   s.text(756, A + 66, M(GIFT, 1), 'big').on(4); s.text(758, A + 92, 'still in trust', 'c-green').on(4);
-  s.text(756, B + 34, M(LEFT[3], 1), 'big').on(4); s.text(758, B + 60, 'after three taxes', 'c-red').on(4);
+  s.text(756, B + 34, M(LEFT[3], 1), 'big').on(4); s.text(758, B + 60, 'after three taxes', 'c-tax').on(4);
   s.text(20, 588, 'Growth is left out so the tax stands alone. Equal growth would scale both bands alike. Assumes heirs’ own exemptions are used up.');
 });
 
