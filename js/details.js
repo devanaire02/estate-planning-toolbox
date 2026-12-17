@@ -73,7 +73,7 @@ const makeDetails = () => ({
     stages: ['-Nothing yet', '-No help', 'Sends what’s left over to your trust'],
     change: ['Yes', 'any time while you’re competent'], probate: ['No', 'what it catches usually goes through first'], tax: ['Not by itself', 'the trust’s terms decide'],
     steps: ['You sign it along with your living trust.', 'At death, it gathers whatever is still in your own name.', 'After probate, those assets join the trust and follow its terms.'],
-    example: 'Someone opens a $150,000 brokerage account after signing a trust and never retitles it. The pour-over will sends it to the trust, but only after probate.',
+    example: 'Someone opens a $250,000 brokerage account after signing a trust and never retitles it. The pour-over will sends it to the trust, but usually only after probate. Smaller amounts may qualify for a simpler process, up to $150,000 in Illinois.',
     ask: ['Which of my assets would this will catch today?', 'Is the total small enough for my state’s simplified process?', 'Does it also name guardians?'],
     pairs: ['rlt', 'will', 'guardian'] },
   ilit: {
@@ -106,10 +106,10 @@ const makeDetails = () => ({
     pairs: ['will', 'guardian', 'rlt'] },
   gifts: { deep: 'annual-gifts', deepText: 'See yearly gifts step by step in Estate Tax Strategies',
     stages: ['Moves money now', '-Someone else has to step in', '-Control passes to a successor'],
-    change: ['529 yes, UTMA no', 'a UTMA gift is final'], probate: ['Generally', 'when a successor is named'], tax: ['Yes', 'gifts and their growth generally leave your estate'],
+    change: ['529 yes, UTMA no', 'a UTMA gift is final'], probate: ['Generally', 'when a successor is named'], tax: ['Generally', 'but not a UTMA you gave to and also manage'],
     steps: ['You open the account for a child. With a 529 you stay the owner. With a UTMA the gift is final.', `You can give up to ${D(F.annualExclusion)} a year per person without using lifetime exemption.`, 'A 529 pays for education tax-free. A UTMA becomes the child’s own at adulthood, often 18 or 21.'],
     example: `Two grandparents each put ${D(F.annualExclusion)} into a grandchild’s 529 this year. That moves ${D(2 * F.annualExclusion)} out of their estates and leaves their lifetime exemptions untouched.`,
-    ask: ['Do I want the child to control this money at 18 or 21?', 'Does my state give a deduction for 529 contributions?', 'Who takes over the account if I die?'],
+    ask: ['Do I want the child to control this money at 18 or 21?', 'Does my state give a deduction for 529 contributions?', 'Should someone other than the giver manage the UTMA?'],
     pairs: ['testamentary', 'beneficiary', 'snt'] },
   buysell: {
     stages: ['Sets the terms for an exit', 'Can trigger a buyout', 'Turns the share into cash'],
@@ -173,7 +173,7 @@ const makeDetails = () => ({
     stages: ['The trustee can still pay you', 'The trustee keeps managing', 'Passes to heirs on the trust’s terms'],
     change: ['No', 'it’s irrevocable'], probate: ['Yes', 'for what the trust holds'], tax: ['Depends', 'many are built to stay in your estate'],
     steps: ['You move assets to a trust in a state that allows these, with a trustee there.', 'You may have to sign a sworn statement that you aren’t avoiding a known creditor.', 'After a waiting period, often two to four years, most later creditors can’t reach the assets.'],
-    example: 'A surgeon moves $2 million into a Nevada trust. A lawsuit that arises five years later may not reach it. If the surgeon had moved the money after the lawsuit began, a court could undo the transfer.',
+    example: 'A surgeon moves $2 million into a Nevada trust. A lawsuit that arises five years later may not reach it, though in bankruptcy a court can look back ten years for transfers meant to dodge creditors. If the surgeon had moved the money after the lawsuit began, a court could undo the transfer.',
     ask: ['Would a court in my home state honor this trust?', 'How much do umbrella and malpractice coverage already handle?', 'Which assets would stay outside it?'],
     pairs: ['flp', 'slat', 'dynasty'] }
 });
