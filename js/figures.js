@@ -7,12 +7,12 @@
 const FIGURES_URL = 'https://devanaire02.github.io/figures/figures.json';
 const FIGURES = {
   2026: {
-    fedExemption: 15000000, gstExemption: 15000000, annualExclusion: 19000, ilExemption: 4000000, topRate: 0.40,
-    source: 'IRS Rev. Proc. 2025-32; IRS Form 706 instructions; IRC §2631(c); Illinois Attorney General', lastVerified: '2026-12-14'
+    fedExemption: 15000000, gstExemption: 15000000, annualExclusion: 19000, ilExemption: 4000000, ilSmallEstate: 150000, topRate: 0.40,
+    source: 'IRS Rev. Proc. 2025-32; IRS Form 706 instructions; IRC §2631(c); Illinois Attorney General; 755 ILCS 5/25-1', lastVerified: '2026-12-14'
   },
   2027: {
-    fedExemption: 15480000, gstExemption: 15480000, annualExclusion: 20000, ilExemption: 4000000, topRate: 0.40,
-    source: 'IRS Rev. Proc. 2026-35; IRS Form 706 instructions; IRC §2631(c); Illinois Attorney General', lastVerified: '2026-12-14'
+    fedExemption: 15480000, gstExemption: 15480000, annualExclusion: 20000, ilExemption: 4000000, ilSmallEstate: 150000, topRate: 0.40,
+    source: 'IRS Rev. Proc. 2026-35; IRS Form 706 instructions; IRC §2631(c); Illinois Attorney General; 755 ILCS 5/25-1', lastVerified: '2026-12-14'
   }
 };
 /* ===================== end of yearly figures ========================= */
@@ -31,17 +31,18 @@ const D = n => '$' + n.toLocaleString('en-US');
 
 /* Take a year from the shared file only if every number is sensible and it was
    checked at least as recently as the copy here. The 40% top rate isn't in the
-   shared file, so a new year carries the latest one forward. */
+   shared file, and the Illinois small-estate limit is optional there, so a new year
+   carries the latest ones forward. */
 const RANGES = { fedExemption: [1e6, 1e8], gstExemption: [1e6, 1e8], annualExclusion: [1e4, 1e5], ilExemption: [1e6, 1e8] };
 function mergeFigures(file) {
   let changed = false;
-  const latestRate = () => FIGURES[Math.max(...Object.keys(FIGURES).map(Number))].topRate;
   for (const [year, y] of Object.entries((file && file.years) || {})) {
     const ok = /^20\d\d$/.test(year) && y && /^\d{4}-\d{2}-\d{2}$/.test(y.lastVerified || '') && typeof y.source === 'string'
       && Object.entries(RANGES).every(([k, [lo, hi]]) => Number.isFinite(y[k]) && y[k] >= lo && y[k] <= hi);
     const mine = FIGURES[year];
     if (!ok || (mine && y.lastVerified < mine.lastVerified)) continue;
-    const next = { topRate: mine ? mine.topRate : latestRate(), source: y.source, lastVerified: y.lastVerified };
+    const last = mine || FIGURES[Math.max(...Object.keys(FIGURES).map(Number))];
+    const next = { topRate: last.topRate, ilSmallEstate: y.ilSmallEstate >= 1e4 && y.ilSmallEstate <= 1e7 ? y.ilSmallEstate : last.ilSmallEstate, source: y.source, lastVerified: y.lastVerified };
     for (const k in RANGES) next[k] = y[k];
     if (!mine || Object.keys(next).some(k => next[k] !== mine[k])) { FIGURES[year] = next; changed = true; }
   }

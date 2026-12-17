@@ -37,7 +37,7 @@ Plain HTML, CSS and JavaScript, no build step. `node tools/build.mjs` also makes
 
 ## Yearly figures
 
-Kept by year in `js/figures.js`, each with a source and a last-checked date. The page also reads https://devanaire02.github.io/figures/figures.json, reviewed each December, and uses anything newer. If that can't be reached, the built-in copy stays. The 40% top rate is only in `js/figures.js`.
+Kept by year in `js/figures.js`, each with a source and a last-checked date. The page also reads https://devanaire02.github.io/figures/figures.json, reviewed each December, and uses anything newer. If that can't be reached, the built-in copy stays. The 40% top rate is only in `js/figures.js`. `ilSmallEstate` (the Illinois small-estate limit, 755 ILCS 5/25-1) is read from the shared file if it's there, and from `js/figures.js` if not.
 
 ## Checks
 

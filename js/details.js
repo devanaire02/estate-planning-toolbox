@@ -73,7 +73,7 @@ const makeDetails = () => ({
     stages: ['-Nothing yet', '-No help', 'Sends what’s left over to your trust'],
     change: ['Yes', 'any time while you’re competent'], probate: ['No', 'what it catches usually goes through first'], tax: ['Not by itself', 'the trust’s terms decide'],
     steps: ['You sign it along with your living trust.', 'At death, it gathers whatever is still in your own name.', 'After probate, those assets join the trust and follow its terms.'],
-    example: 'Someone opens a $250,000 brokerage account after signing a trust and never retitles it. The pour-over will sends it to the trust, but usually only after probate. Smaller amounts may qualify for a simpler process, up to $150,000 in Illinois.',
+    example: `Someone opens a ${D(F.ilSmallEstate + 1e5)} brokerage account after signing a trust and never retitles it. The pour-over will sends it to the trust, but usually only after probate. Smaller amounts may qualify for a simpler process, up to ${D(F.ilSmallEstate)} in Illinois.`,
     ask: ['Which of my assets would this will catch today?', 'Is the total small enough for my state’s simplified process?', 'Does it also name guardians?'],
     pairs: ['rlt', 'will', 'guardian'] },
   ilit: {
